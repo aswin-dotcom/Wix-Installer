@@ -1,3 +1,11 @@
 <Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Installer/Installer.wixproj">
+    <Platform Project="x86" />
+    <Build />
+  </Project>
   <Project Path="Wix-Installer-Console/Wix-Installer-Console.csproj" />
 </Solution>
