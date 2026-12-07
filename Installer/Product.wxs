@@ -33,8 +33,14 @@
 		<!--ARPURLINFOABOUT is a standard Windows Installer (MSI) property used to provide a "Support Information" or "About" website URL for your application.-->
 		<Property Id="ARPURLINFOABOUT">https://www.youtube.com</Property>
 		
+		<!--C:\Program Files (x86)\WiX Toolset v3.11\bin\WixUIExtension refering the wix project reference so we can use the WixUI_Minimal dialog set-->
 		<UIRef Id="WixUI_Minimal" />
-		
+
+		<!--<WixVariable> is a special WiX element used to customize WiX UI resources, such as images, license files, and text. -->
+		<!--Dialog.bmp appears on the side of Welcome, Install, and Exit dialogs.-->
+		<WixVariable Id="WixUIDialogBmp" Value="$(var.ProjectDir)\assests\1-bmp-sample-2.bmp"/>
+		<!--"Use Banner.bmp as the banner image in the installer."-->
+		<WixVariable Id="WixUIBannerBmp" Value="$(var.ProjectDir)\assests\testbmp.bmp"/>
 		 <!--Define downgrade message-->
 		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
 
