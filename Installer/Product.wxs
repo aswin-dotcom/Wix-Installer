@@ -1,35 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
 	
-	<?if = $(var.Platform)=64?>
+	<?if $(var.Platform)=64?>
 	<?define ProductCode = "{8FA5C798-C37F-43D7-A715-CE9773E32301}"?>
 	<?else?>
 	<?define ProductCode = "{25A13B78-927B-42CB-8E47-43758BC29FC2}"?>
 	<?endif?>
 
 	<?define BuildVersion=12.13.4.6?>
-	
+	<!--Product Details -->
 	<Product Id="$(var.ProductCode)"	
 			 Name="!(loc.ProductName_$(var.Platform))"		
 			 Language="1033" 
 			 Version="$(var.BuildVersion)" 
 			 Manufacturer="!(loc.company)" UpgradeCode="0016ffae-3306-4788-b75c-c9760d13fa0e">
-		
+		<!--Package Details-->
 		<Package InstallerVersion="200" 
 				 Compressed="yes" 
 				 InstallScope="perMachine" 
 				 Platform="$(var.Platform)" 
 				 Manufacturer="!(loc.company)" 
 				 Description="!(loc.ProductDescription)" 
-				 comments="!(loc.ProductComments)" 
-				 keywords="!(loc.keywords)"
+				 Comments="!(loc.ProductComments)" 
+				 Keywords="!(loc.keywords)"
 				 Languages="!(loc.Language)"/>
-
+		  <!-- Define app Main Icon	-->
+		<Icon Id="icon" SourceFile="$(var.Wix-Installer-Console.ProjectDir)\icons8-ico-16.ico"/>
+       
+		<!--In WiX v3, the <Property> tag is used to defin	e an MSI property, which is basically a variable that the installer can read and use during installation.-->
+		<Property Id="APPPRODUCTION">icon</Property>
+		
+		<!--ARPURLINFOABOUT is a standard Windows Installer (MSI) property used to provide a "Support Information" or "About" website URL for your application.-->
+		<Property Id="ARPURLINFOABOUT">https://www.youtube.com</Property>
+		
+		<UIRef Id="WixUI_Minimal" />
+		
+		 <!--Define downgrade message-->
 		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
 
-		MediaTemplate/CAB = How the installation files are packaged and stored.
+		<!--<MediaTemplate/CAB = How the installation files are packaged and stored.-->
 		<MediaTemplate EmbedCab="yes"/>
 
+		<!--Define components, shortcuts, files etc... for installer-->
 		<Feature Id="ProductFeature" Title="Installer" Level="1">
 			<ComponentGroupRef Id="ProductComponents" />
 		</Feature>

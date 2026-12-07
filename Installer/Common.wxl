@@ -7,4 +7,5 @@
 	<String Id="ProductDescription">This is a console application installer.</String>
 	<String Id="ProductComments">This installer will guide you through the installation of the console application.</String>
 	<String Id="keywords">dotnet, core, installer</String>
+	
 </WixLocalization>
