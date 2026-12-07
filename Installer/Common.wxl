@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="en-us" xmlns="http://schemas.microsoft.com/wix/2006/localization">
+	<String Id="ProductName_x86">Console app 32</String>
+	<String Id="ProductName_x64">Console app 64</String>
+	<String Id="company">Aswin's Installer</String>
+	<String Id="Language">1033</String>
+	<String Id="ProductDescription">This is a console application installer.</String>
+	<String Id="ProductComments">This installer will guide you through the installation of the console application.</String>
+	<String Id="keywords">dotnet, core, installer</String>
+</WixLocalization>
